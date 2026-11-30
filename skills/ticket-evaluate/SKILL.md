@@ -25,7 +25,7 @@ description: >-
 
 | 種別 | いつ | 見るもの |
 |------|------|----------|
-| **計画** | `評価依頼: 計画` のあと、または「#N の計画・分割を評価して」 | description・journals・分割証拠・子の切れ方・P1–P9（漏れ・代替提案含む）。**コード／本番再実行を主根拠にしない**。notes は `評価: {判定}` の次行が `種別: 計画` |
+| **計画** | `評価依頼: 計画` のあと、または「#N の計画・分割を評価して」 | description・journals・分割証拠・子の切れ方・P1–P10（漏れ・代替提案・**実行順序・依存**含む）。**コード／本番再実行を主根拠にしない**。notes は `評価: {判定}` の次行が `種別: 計画` |
 | **実装** | `評価依頼: 実装` のあと、または「#N を評価して」（既定） | DoD×差分・テスト証跡（I1–I8: 漏れ・改善提案含む）。原則 **レビュー** 状態。自己申告だけでは満額達成にしない |
 
 依頼文やジャーナルに種別が無ければ、票が未着手／New で実装パスが無い → **計画**、それ以外 → **実装**。
@@ -74,12 +74,12 @@ description: >-
 
 | 呼び出し元 | やること |
 |------------|----------|
-| `ask-evaluator` / MCP `engine_switch` | 既に席替え済みなら追加 switch しない。相談・評価役は Inkling（strata） |
-| `ask-agent-gate` / 人が `#N 評価` | 開始前 `engine_switch(strata)`、終了時 `engine_switch(mlx-serve)`（ラッパ可・キー直書きしない） |
-| `eval-batch`（#2679/#2682） | 既定 Inkling。内部で席上げ。`--cursor` はローカル席なし |
-| `ticket-driven` 実装セッション | **席替えしない**（常用 mlx-serve） |
+| 相談 hint（pi→Cursor） | **席替えしない**。`agent -p` のみ（#2738） |
+| `ask-agent-gate` / Cursor `#N 評価` | **席替えしない**（この Cursor が評価） |
+| `eval-batch`（#2679/#2731） | 内部 CLI 席＋pi ハーネス（パック渡し）。呼び出し側は MCP 席を踏まない。`--direct` は HTTP 一発並存。`--cursor` はローカル席なし |
+| `ticket-driven` 実装セッション | **席替えしない**（常用 `daily`） |
 
-依頼側の正本は `ask-evaluator` / `ticket-driven-ask-evaluator` → **`ask-evaluator` / `eval-batch`**。切替は MCP `engine_switch`（strata＝Inkling / mlx-serve＝常用）。
+依頼側の正本は `ticket-driven-ask-evaluator` → **`eval-batch`**（評価）／相談のみ **`ask-evaluator`（agent -p・席替えなし）**。バッチ用シェル席はエージェント本線にしない（#2727）
 
 ## 概要（最短）
 

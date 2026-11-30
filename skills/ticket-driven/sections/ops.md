@@ -19,7 +19,7 @@
 {
   "action": "update",
   "issue_id": "{ID}",
-  "notes": "分割: 機能構成→セッション完走\n- #{CHILD_ID}: 子題名A\n- #{CHILD_ID2}: 子題名B\n作業単位は子。親はハブ。"
+  "notes": "分割: 機能構成→セッション完走\n- #{CHILD_ID}: 子題名A\n- #{CHILD_ID2}: 子題名B\n着手順: #{CHILD_ID} → #{CHILD_ID2}\n作業単位は子。親はハブ。"
 }
 ```
 
@@ -44,17 +44,18 @@
 }
 ```
 
-レビュー提出（実装検証後。**進行中のまま解決しない**）:
+レビュー提出（実装検証後。**先に `リファクタ検討:`**。進行中のまま解決しない）:
 
 ```json
 {
   "action": "update",
   "issue_id": "{CHILD_ID}",
   "status_id": 7,
-  "notes": "レビュー提出: 実装検証済み。ticket-evaluate 待ち。\n評価依頼: 実装 — #{CHILD_ID} — 先方:{識別名}"
+  "notes": "リファクタ検討: 非該当 — 触ったソース最大 180行・ネスト3\nレビュー提出: 実装検証済み。ticket-evaluate 待ち。\n評価依頼: 実装 — #{CHILD_ID} — 先方:{識別名}"
 }
 ```
 
+`リファクタ検討:` は **必須**（`実施|見送り|非該当`。無ければ `ticket-eval-gate` がレビュー／評価依頼を止める。詳細は `refactor.md`）。  
 `評価依頼:` 行は **別途評価エージェント定義時のみ**必須（未定義なら省略可。詳細は `request-eval.md`）。
 
 `status_id` の **7** は本環境の「レビュー」目安。必ず `redmine_metadata` `kind: "issue_statuses"` で確認する。
