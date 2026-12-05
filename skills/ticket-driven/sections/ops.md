@@ -202,7 +202,7 @@ create / update 例:
 - **一覧に description は無い**（件名で選び、本文は get）。`GET /issues.json` / `GET /projects.json` も同様
 - `redmine_api_request` の `path` は **相対パスのみ**（`/issues/{ID}.json`）。フル URL は禁止
 - 認証トークンは渡さない。MCP 非接続時は `./tools/redmine_helper.sh`（`REDMINE_API_KEY` 必須）
-- **添付（画像等）**: MCP では不可。`./tools/redmine_helper.sh attach <id> <file> [notes]` を使う
+- **添付（画像等）**: 本線は `redmine_issues` の `attachment_paths`。ホスト `~/work/develop/attach/<subdir>/` に置き、コンテナパス `/attach/<subdir>/...` を渡す（詳細は `ui-verify.md`）。`attachment_base64`・ホスト直パス・`/tmp/attach`・コンテキストへの base64 流し込みは禁止。MCP 非接続時のみ `./tools/redmine_helper.sh attach`
 - HTTP 不通時は Redmine / DB コンテナ起動を先に試す
 - update の ACK（`ok` / `null` 風）だけで成功としない。必要なら直後に `get` して status / done_ratio / journals を確認
 

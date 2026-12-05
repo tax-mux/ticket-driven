@@ -69,7 +69,7 @@ description のどこかに、次のいずれかがあること（見出し名�
 **UI・画面・見た目の変更**では追加で必須:
 
 - Playwright（または同等のブラウザ自動）で意図どおりかを確認する手順
-- スクリーンショットをチケットに添付する（手段は `./tools/redmine_helper.sh attach`。MCP ではバイナリ不可）
+- スクリーンショットをチケットに添付する（手段は `redmine_issues` の `attachment_paths` → `/attach/...`。詳細は `ticket-driven` の `ui-verify.md`）
 
 分割後は **子が自分の完了条件に対応した計画** を持つ。親の薄いテスト範囲をコピーしない。
 

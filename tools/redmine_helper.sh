@@ -15,7 +15,7 @@ Commands:
   create   <json_file>             チケット作成（JSONファイル）
   update   <issue_id> <json_file>  チケット更新（JSONファイル）
   note     <issue_id> <text|->     コメント追加（文字列 or stdin）
-  attach   <issue_id> <file> [notes]  ファイル添付（スクショ等。MCP不可の代替）
+  attach   <issue_id> <file> [notes]  ファイル添付（スクショ等。MCP 非接続時の代替）
   status                           ステータス一覧
   trackers                         トラッカー一覧
   users                            ユーザー一覧

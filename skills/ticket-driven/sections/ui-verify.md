@@ -26,16 +26,46 @@ UI証拠なし: {具体的な理由} — 代替: {コードパス／ログ／Pla
 - 手順: `npx playwright test ...` または一時スクリプトで page.goto → expect → screenshot
 ```
 
-## スクショのチケット添付（MCP では不可）
+## スクショのチケット添付（mcp-redmine）
 
-`redmine_api_request` / `redmine_issues` は **JSON のみ**。`Content-Type: application/octet-stream` のバイナリ upload はできない。
+本線は **`redmine_issues` の `attachment_paths`**。MCP サーバ（コンテナ）が読めるパスだけが有効。認証は mcp-redmine のプロファイルが担う（API キーをスキルやコマンド引数に書かない）。
 
-使う:
+### 手順
+
+1. ホストの共有ディレクトリへ置く（チケット番号のサブフォルダ推奨）:
 
 ```bash
-# リポジトリ正本
+mkdir -p ~/work/develop/attach/tmp-{ISSUE_ID}
+cp ./path/to/shot.png ~/work/develop/attach/tmp-{ISSUE_ID}/
+```
+
+ホスト `~/work/develop/attach` はコンテナの **`/attach`** にマウントされている前提（ログイン時の `~/compose/start-stack.sh` がディレクトリ作成とマウント検証を行う）。
+
+2. `redmine_issues` で添付（パスは **コンテナ側**）:
+
+```json
+{
+  "action": "update",
+  "issue_id": "{ISSUE_ID}",
+  "notes": "UI確認: Playwright OK — 添付 shot.png — {何を見た}",
+  "attachment_paths": ["/attach/tmp-{ISSUE_ID}/shot.png"]
+}
+```
+
+`create` でも同じ `attachment_paths` が使える。複数枚は配列で渡す。差し替えは `delete_attachment_ids` で旧添付を消してから再添付。
+
+### 禁止（古いやり方）
+
+- **`attachment_base64`**（廃止）
+- ホスト絶対パスをそのまま渡す（例: `/Users/.../artifacts/*.png`。コンテナから見えない）
+- `docker cp` して **`/tmp/attach`** 経由（再起動で消える・非推奨）
+- PNG をエージェントコンテキストへ `read` / `base64` で流し込む（添付手段ではない。コンテキスト爆発の原因）
+- MCP 接続中に「バイナリ不可だから helper 必須」と決めつけること
+
+### フォールバック（MCP 非接続時のみ）
+
+```bash
 ./tools/redmine_helper.sh attach <issue_id> ./path/to/shot.png 'UI確認: {何を見た}'
 ```
 
-内部は Redmine 標準の2段（`POST /uploads.json` → `PUT /issues/{id}.json` の `uploads`）。  
-`REDMINE_API_KEY` が必要。MCP 接続中でも **添付だけは helper（または同等の curl）** を使う。
+`REDMINE_API_KEY` が必要。MCP が使えるときは使わない。
