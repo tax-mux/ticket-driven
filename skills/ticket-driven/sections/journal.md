@@ -27,7 +27,7 @@
 | デプロイ実行 | `デプロイ完了 → 解決` ＋ commit/push 証跡・手順・成果物（デプロイ可票。実装しない。自己デプロイではない） |
 | 評価（`ticket-evaluate`） | `評価: {合格\|条件付き合格\|不合格} — {1行要約}` ＋ **`種別: 計画\|実装`** ＋観点／注意点（書式は `ticket-evaluate` の `journal-format.md`）。**status / done_ratio は変えない**。計画＝着手前可／実装＝原則レビュー中。不合格時は実装側へ差し戻しまたは着手禁止を促す |
 
-**status_id / done_ratio は上記タイミングで必ず Redmine API 更新**（SKILL.md「Redmine 更新」）。省略禁止。評価ノートだけは status を触らない例外。
+**status_id / done_ratio は上記タイミングで必ず Redmine API 更新**（`redmine-updates.md`）。省略禁止。評価ノートだけは status を触らない例外。
 
 中間の `notes` 連投（進捗報告コメント）は不要。詰まったときだけ追記してよい。
 
